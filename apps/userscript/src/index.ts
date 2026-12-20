@@ -21,12 +21,19 @@ declare function GM_registerMenuCommand(
       await engine.updateSettings(PRESETS.light.settings);
     });
 
-    GM_registerMenuCommand('Preset: Standard Veil', async () => {
+    GM_registerMenuCommand('Preset: Balanced Veil', async () => {
       await engine.updateSettings(PRESETS.standard.settings);
     });
 
-    GM_registerMenuCommand('Preset: Total Blackout', async () => {
+    GM_registerMenuCommand('Preset: Total Blackout (Curtain)', async () => {
       await engine.updateSettings(PRESETS.blackout.settings);
+    });
+
+    GM_registerMenuCommand('Switch Mode: Blur / Solid Curtain', async () => {
+      const current = engine.getSettings();
+      await engine.updateSettings({
+        renderMode: current.renderMode === 'curtain' ? 'blur' : 'curtain',
+      });
     });
 
     GM_registerMenuCommand('Toggle Mute on Blur', async () => {

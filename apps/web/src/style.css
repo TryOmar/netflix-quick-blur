@@ -3,129 +3,391 @@
 @tailwind utilities;
 
 :root {
-  --sim-blur-amount: 40px;
-  --sim-dim-brightness: 0.35;
+  --bg-canvas: #0a0a0c;
+  --bg-surface: #131317;
+  --bg-elevated: #1b1b22;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink-primary: #f4f4f6;
+  --ink-secondary: #c8c8d2;
+  --ink-muted: #9898a6;
+  --accent: #d91e2a;
+  --accent-hover: #bf1924;
+  --sim-blur-amount: 32px;
+  --sim-dim-brightness: 0.55;
+  --sim-video-filter: blur(32px) brightness(0.55);
+  --split-pos: 50%;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
 }
 
 body {
-  background-color: #08080a !important;
-  background-image: radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.16) 0%, #08080a 70%) !important;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  color: #ededed;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
-.font-mono-code {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+h1, h2, h3, .font-display {
+  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.025em;
 }
 
-/* Tactile 3D Keycap */
+.font-key {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+/* Tactile physical keycap */
 .keycap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: ui-monospace, monospace;
+  min-width: 22px;
+  height: 21px;
+  padding: 0 6px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
-  padding: 3px 6px;
-  background: linear-gradient(180deg, #24242d 0%, #15151b 100%);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--ink-primary);
+  background: #1e1e26;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-bottom: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  vertical-align: middle;
 }
 
-/* Mock Player Blur Effect */
-.mock-player.is-blurred .mock-video {
-  filter: blur(var(--sim-blur-amount, 40px)) brightness(var(--sim-dim-brightness, 0.35)) !important;
-  transition: filter 0.14s cubic-bezier(0.4, 0, 0.2, 1) !important;
+/* Interactive Player Frame */
+.sim-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #050507;
+  overflow: hidden;
+  touch-action: pan-y;
 }
 
-.mock-player.is-blurred.hide-subtitles .mock-subtitles {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  transform: translateY(4px);
-  transition: opacity 0.12s ease, transform 0.12s ease !important;
+.sim-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: none;
+  user-select: none;
+  pointer-events: none;
 }
 
-/* Native Blur Button tactile states */
-.native-blur-btn {
+/* Clear top layer used in Compare (split slider) mode */
+.sim-scene-compare {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--split-pos)) 0 0);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sim-frame.is-compare .sim-scene-compare {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* In Compare mode, base scene is always previewed blurred (or curtain) on the right side */
+.sim-frame.is-blurred:not(.is-curtain) .sim-scene-base,
+.sim-frame.is-compare:not(.is-curtain) .sim-scene-base {
+  filter: var(--sim-video-filter, blur(32px) brightness(0.55));
+  transform: scale(1.06);
+}
+
+/* Zero-GPU matte curtain mode */
+.sim-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #0a0a0c;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
+.sim-frame.is-blurred.is-curtain .sim-curtain,
+.sim-frame.is-compare.is-curtain .sim-curtain {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Draggable Split Divider Handle */
+.sim-split-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split-pos);
+  width: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateX(-1px);
+  z-index: 25;
+  opacity: 0;
+  visibility: hidden;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.sim-frame.is-compare .sim-split-line {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sim-split-knob {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #0a0a0c;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ew-resize;
+}
+
+.sim-split-labels {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 24;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sim-frame.is-compare .sim-split-labels {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Subtle vignette for player HUD legibility */
+.sim-vignette-top {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.16) 65%, transparent 100%);
+}
+
+.sim-vignette-bottom {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.42) 55%, transparent 100%);
+}
+
+/* Instant caption hiding */
+.sim-subtitles {
+  transition: none;
+}
+
+.sim-frame.is-blurred.hide-subtitles:not(.is-compare) .sim-subtitles {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Hide normal top metadata when Compare badges are showing */
+.sim-frame.is-compare .sim-top-meta {
+  opacity: 0;
+}
+
+/* Native player bar eye toggle button */
+.sim-eye-btn {
   display: inline-flex;
   align-items: center;
-  font-family: ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  padding: 5px 11px;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
   color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
-.native-blur-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
+.sim-eye-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
   border-color: rgba(255, 255, 255, 0.3);
-  transform: translateY(-0.5px);
 }
 
-.native-blur-btn .eye-off-icon {
+.sim-eye-btn:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sim-eye-btn .icon-eye-off {
   display: none;
 }
-.native-blur-btn.active .eye-open-icon {
+
+.sim-eye-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.sim-eye-btn.active .icon-eye-open {
   display: none;
 }
-.native-blur-btn.active .eye-off-icon {
-  display: inline-block;
+
+.sim-eye-btn.active .icon-eye-off {
+  display: block;
 }
 
-.native-blur-btn.active {
-  background: #e50914 !important;
-  border-color: #ff3b47 !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 18px rgba(229, 9, 20, 0.55);
+/* Scrubber */
+.sim-progress-track {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  position: relative;
 }
 
-/* Preset active state */
-.sim-preset-btn.active-preset {
-  background: rgba(229, 9, 20, 0.12) !important;
-  border-color: #e50914 !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 12px rgba(229, 9, 20, 0.25);
+.sim-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  position: relative;
 }
 
-/* Custom Netflix-Red Range Sliders */
+.sim-progress-fill::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Custom Range Sliders */
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
-  height: 5px;
-  background: #1e1e28;
+  height: 4px;
+  background: #282832;
   border-radius: 9999px;
   outline: none;
+}
+
+input[type="range"]:disabled {
+  cursor: not-allowed;
 }
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: #ffffff;
-  border: 2px solid #e50914;
+  background: #f4f4f6;
+  border: 2px solid var(--accent);
   cursor: pointer;
-  box-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
-  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
-input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.25);
-  background: #e50914;
-  box-shadow: 0 0 14px rgba(229, 9, 20, 0.8);
+input[type="range"]:not(:disabled)::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  background: var(--accent);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f4f4f6;
+  border: 2px solid var(--accent);
+  cursor: pointer;
+}
+
+/* Segmented pills */
+.preset-pill[data-active="true"] {
+  background: rgba(217, 30, 42, 0.15);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.mode-tab[data-active="true"],
+.scene-tab[data-active="true"] {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.compare-toggle[data-active="true"] {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+/* Subtle paused indicator */
+.sim-frame.is-paused .sim-pause-badge {
+  opacity: 1;
+}
+
+.sim-pause-badge {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+
+/* Quiet status dot */
+.status-dot-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #10b981;
+  display: inline-block;
+}
+
+/* Step badge circle */
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #181820;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f4f6;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Details disclosure arrow spacing */
+summary::-webkit-details-marker {
+  color: #9898a6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }

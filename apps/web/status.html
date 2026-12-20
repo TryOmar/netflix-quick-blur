@@ -3,125 +3,139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DOM Selector Health & Status — Netflix Quick Blur</title>
-  <meta name="description" content="Live health status of Netflix DOM selectors, changelog, and reporting hub for broken buttons." />
+  <title>Status &amp; Changelog: Quick Blur for Netflix</title>
+  <meta name="description" content="Current Netflix compatibility status and release notes for Quick Blur." />
+  <link rel="icon" type="image/png" href="./icon/48.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./src/style.css" />
 </head>
-<body class="bg-[#08080a] text-[#ededed] min-h-screen flex flex-col justify-between selection:bg-netflix-red selection:text-white">
+<body class="min-h-screen flex flex-col">
 
-  <!-- Top Navigation Bar -->
-  <header class="border-b border-white/[0.08] bg-[#0c0c10]/90 backdrop-blur-md sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
-      <a href="./" class="flex items-center space-x-3">
-        <span class="font-mono-code font-bold text-xs tracking-widest text-netflix-red bg-netflix-red/10 border border-netflix-red/20 px-2 py-0.5 rounded">
-          NQB//01
-        </span>
-        <span class="font-bold text-sm tracking-tight text-white">
-          NETFLIX QUICK BLUR
-        </span>
+  <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0a0a0c]/95 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="./" class="flex items-center gap-2.5 text-white hover:opacity-90 transition-opacity">
+        <img src="./icon/48.png" alt="Quick Blur logo" width="28" height="28" class="w-7 h-7 rounded-md border border-white/10" />
+        <span class="font-display font-bold text-[15px] tracking-tight">Quick Blur</span>
       </a>
 
-      <nav class="flex items-center space-x-6 text-xs font-mono-code">
-        <a href="./" class="text-zinc-400 hover:text-white transition-colors">← BACK TO SHOWCASE</a>
-        <a href="./privacy.html" class="text-zinc-400 hover:text-white transition-colors">PRIVACY</a>
+      <nav class="flex items-center gap-6 text-[13px] text-[#c4c4cf]">
+        <a href="./" class="hover:text-white transition-colors">Home</a>
+        <a href="./privacy.html" class="hover:text-white transition-colors">Privacy</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 py-16 flex-grow">
-    <div class="border-b border-white/[0.08] pb-6 mb-8 flex flex-wrap items-center justify-between gap-4 font-mono-code">
+  <main class="max-w-3xl mx-auto px-5 py-16 flex-1 w-full">
+    <div class="border-b border-white/[0.08] pb-6 mb-10 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <span class="text-xs text-emerald-400 uppercase tracking-wider font-semibold block mb-1">TELEMETRY // RELIABILITY</span>
-        <h1 class="text-3xl font-bold text-white font-sans">DOM Selector Health</h1>
-        <p class="text-xs text-zinc-400 mt-1">CONTINUOUSLY VERIFIED AGAINST LATEST NETFLIX PRODUCTION BUILD</p>
+        <h1 class="font-display text-3xl font-bold text-white">Status &amp; Changelog</h1>
+        <p class="text-sm text-[#9494a1] mt-1">Compatibility notes for the current Netflix web player.</p>
       </div>
 
-      <div class="px-3 py-1.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold">
-        STATUS: 100% OPERATIONAL
-      </div>
+      <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+        <span class="status-dot-live" aria-hidden="true"></span>
+        All checks passing
+      </span>
     </div>
 
-    <!-- Active Selectors Table -->
-    <div class="bg-[#0e0e13] border border-white/[0.08] rounded-lg overflow-hidden mb-8 font-mono-code">
-      <div class="p-3.5 border-b border-white/[0.08] bg-white/[0.02]">
-        <span class="text-xs font-bold text-white uppercase tracking-wider">SELECTOR REGISTRY // REVISION 1.0.0</span>
-      </div>
-
-      <div class="divide-y divide-white/[0.04] text-xs">
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <span class="font-bold text-white block">BOTTOM PLAYBACK BAR</span>
-            <code class="text-zinc-400 text-[11px] block mt-0.5">[data-uia="controls-standard"], .watch-video--bottom-controls-container</code>
+    <!-- Selectors list -->
+    <section class="mb-14">
+      <h2 class="font-display text-lg font-semibold text-white mb-4">Player controls</h2>
+      <div class="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        <div class="py-4 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white">Bottom control bar</div>
+            <code class="text-xs text-[#9494a1] font-key block mt-0.5 truncate">[data-uia="controls-standard"], .watch-video--bottom-controls-container</code>
           </div>
-          <span class="text-emerald-400 font-bold text-[11px]">VERIFIED [PASS]</span>
+          <span class="text-xs font-medium text-emerald-300 shrink-0">Working</span>
         </div>
 
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <span class="font-bold text-white block">FULLSCREEN ANCHOR WRAPPER</span>
-            <code class="text-zinc-400 text-[11px] block mt-0.5">button[data-uia="control-fullscreen-enter"], .button-nfControls</code>
+        <div class="py-4 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white">Fullscreen anchor button</div>
+            <code class="text-xs text-[#9494a1] font-key block mt-0.5 truncate">button[data-uia="control-fullscreen-enter"], .button-nfControls</code>
           </div>
-          <span class="text-emerald-400 font-bold text-[11px]">VERIFIED [PASS]</span>
+          <span class="text-xs font-medium text-emerald-300 shrink-0">Working</span>
         </div>
 
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <span class="font-bold text-white block">PRIMARY HTML5 VIDEO TARGET</span>
-            <code class="text-zinc-400 text-[11px] block mt-0.5">.watch-video video, video</code>
+        <div class="py-4 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white">Video player surface</div>
+            <code class="text-xs text-[#9494a1] font-key block mt-0.5 truncate">.watch-video video, video</code>
           </div>
-          <span class="text-emerald-400 font-bold text-[11px]">VERIFIED [PASS]</span>
+          <span class="text-xs font-medium text-emerald-300 shrink-0">Working</span>
         </div>
 
-        <div class="p-4 flex items-center justify-between">
-          <div>
-            <span class="font-bold text-white block">SUBTITLE CONCEALMENT CONTAINER</span>
-            <code class="text-zinc-400 text-[11px] block mt-0.5">.player-timedtext, [data-uia="player-timedtext"]</code>
+        <div class="py-4 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white">Subtitle overlay</div>
+            <code class="text-xs text-[#9494a1] font-key block mt-0.5 truncate">.player-timedtext, [data-uia="player-timedtext"]</code>
           </div>
-          <span class="text-emerald-400 font-bold text-[11px]">VERIFIED [PASS]</span>
+          <span class="text-xs font-medium text-emerald-300 shrink-0">Working</span>
         </div>
       </div>
-    </div>
 
-    <!-- Broken Selector Report Callout -->
-    <div class="bg-[#0e0e13] border border-amber-500/20 rounded-lg p-5 mb-12 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-code">
-      <div>
-        <span class="text-xs text-amber-400 font-bold block mb-1">INCIDENT ESCALATION</span>
-        <h3 class="text-sm font-bold text-white font-sans">Button disappeared after a Netflix client update?</h3>
-        <p class="text-xs text-zinc-400 font-sans mt-1 max-w-md">
-          Netflix occasionally runs A/B experiments with new CSS classes. Report it directly in our Discord channel for a rapid patch.
-        </p>
+      <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-lg bg-[#131317] border border-white/[0.08]">
+        <div class="text-sm">
+          <div class="font-medium text-white">Eye button missing after a Netflix update?</div>
+          <p class="text-xs text-[#9494a1] mt-0.5">Report it on Discord or open a GitHub issue so we can patch the selector.</p>
+        </div>
+        <a href="https://discord.gg/W6Q5bJ4rGz" target="_blank" rel="noreferrer" class="px-3.5 py-2 rounded-md bg-[#1c1c23] hover:bg-[#25252e] border border-white/15 text-xs font-medium text-white whitespace-nowrap text-center transition-colors">
+          Report on Discord
+        </a>
       </div>
+    </section>
 
-      <a href="https://discord.gg/placeholder" target="_blank" rel="noreferrer" class="px-4 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded text-xs font-bold whitespace-nowrap transition-colors">
-        REPORT IN #BROKEN-SELECTORS →
-      </a>
-    </div>
+    <!-- Changelog -->
+    <section>
+      <h2 class="font-display text-lg font-semibold text-white mb-4">Changelog</h2>
 
-    <!-- Changelog Section -->
-    <div class="font-mono-code">
-      <span class="text-xs text-netflix-red uppercase tracking-wider font-semibold block mb-2">VERSION ARCHIVE</span>
-      <h2 class="text-xl font-bold text-white mb-4 font-sans">Changelog</h2>
-      <div class="space-y-4">
-        <div class="bg-[#0e0e13] border border-white/[0.08] rounded-lg p-5 text-xs text-zinc-300">
-          <div class="flex items-center justify-between pb-2 border-b border-white/[0.06] mb-3">
-            <span class="font-bold text-white text-sm">V1.0.0 — ECOSYSTEM DEPLOYMENT</span>
-            <span class="text-zinc-500">2026-11-24</span>
+      <div class="space-y-8 divide-y divide-white/[0.08]">
+        <article class="pt-1">
+          <div class="flex items-baseline justify-between gap-4 mb-2">
+            <h3 class="font-display font-semibold text-white">v1.1.0: Performance &amp; Caption Sync Fix</h3>
+            <span class="text-xs text-[#9494a1] tabular-nums">Dec 21, 2026</span>
           </div>
-          <ul class="list-disc pl-5 space-y-1.5 text-zinc-400 font-sans">
-            <li>Single source of truth architecture: compiled both MV3 extension and userscript from shared core.</li>
-            <li>Injected spacebar-safe button into native Netflix control bar.</li>
-            <li>Shipped 3 tactile presets: Light Haze, Standard Veil, and Total Blackout.</li>
-            <li>Shipped microsecond dialogue subtitle concealment filter.</li>
-            <li>100% offline enclave execution with zero telemetry.</li>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#9494a1] leading-relaxed">
+            <li>Eliminated the DOM watcher feedback loop that re-rendered the eye button on every subtitle tick and caused frame lag.</li>
+            <li>Removed animated CSS filter transitions on the video element so toggling blur and hiding captions happens in one frame without drifting subtitle timing.</li>
+            <li>Added Solid Curtain mode (used by Total Blackout) that simply hides the video with pure CSS: zero filter work and no extra elements injected into Netflix's page.</li>
+            <li>Added a live Blur video now button to the extension popup.</li>
+            <li>Eye button still installs if Netflix puts Fullscreen alone in its control row.</li>
+            <li>The page watcher now sleeps entirely on browse and search pages.</li>
+            <li>Default dim level raised to 55% so the blurred picture keeps its colors.</li>
+            <li>Updated CSS variables directly instead of rewriting the full stylesheet on slider changes.</li>
+            <li>Ignored held key repeats, coalesced rapid pause/play calls, fixed auto-blur state overwrite bugs, and added layout-independent shortcut support (for Arabic and other non-Latin keyboards).</li>
+            <li>Fixed a popup bug where recording a new shortcut key reset other settings to defaults.</li>
           </ul>
-        </div>
+        </article>
+
+        <article class="pt-8">
+          <div class="flex items-baseline justify-between gap-4 mb-2">
+            <h3 class="font-display font-semibold text-white">v1.0.0: Initial Release</h3>
+            <span class="text-xs text-[#9494a1] tabular-nums">Nov 24, 2026</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#9494a1] leading-relaxed">
+            <li>Shared core engine powering both the Chrome extension and Tampermonkey userscript.</li>
+            <li>Native player bar eye button next to fullscreen with Spacebar-safe focus handling.</li>
+            <li>Three presets: Light Haze, Balanced Veil, and Total Blackout.</li>
+            <li>Subtitle hiding and fully local preference storage.</li>
+          </ul>
+        </article>
       </div>
-    </div>
+    </section>
   </main>
 
-  <footer class="border-t border-white/[0.08] bg-[#0c0c10] py-8 text-xs font-mono-code text-zinc-500 text-center">
-    <div class="max-w-4xl mx-auto px-4">
-      <p>© 2026 NETFLIX QUICK BLUR ECOSYSTEM • BUILT BY TRYOMAR • MIT LICENSE</p>
+  <footer class="border-t border-white/[0.08] py-8 text-xs text-[#9494a1]">
+    <div class="max-w-4xl mx-auto px-5 flex flex-wrap items-center justify-between gap-4">
+      <span>Quick Blur for Netflix · MIT License</span>
+      <div class="flex items-center gap-5">
+        <a href="./" class="hover:text-white transition-colors">Home</a>
+        <a href="./privacy.html" class="hover:text-white transition-colors">Privacy</a>
+        <a href="https://discord.gg/W6Q5bJ4rGz" target="_blank" rel="noreferrer" class="hover:text-white transition-colors">Discord</a>
+      </div>
     </div>
   </footer>
 </body>

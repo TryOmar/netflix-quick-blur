@@ -1,6 +1,6 @@
 {
   "name": "userscript",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Compiled Tampermonkey userscript for Netflix Quick Blur",
   "private": true,
   "scripts": {

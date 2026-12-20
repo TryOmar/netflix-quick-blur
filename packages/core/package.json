@@ -1,6 +1,6 @@
 {
   "name": "@netflix-blur/core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Shared core engine for Netflix Quick Blur",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "jsdom": "^26.1.0",
     "tsup": "^8.3.6",
     "typescript": "^5.7.3",
     "vitest": "^3.0.5"

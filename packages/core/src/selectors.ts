@@ -29,8 +29,11 @@ export const DOM_IDS = {
 
 export const DOM_CLASSES = {
   activeBody: 'nf-quick-blur',
+  curtainBody: 'nf-quick-blur-curtain',
   activeBtn: 'active',
   iconBox: 'nf-blur-icon-box',
+  eyeOpen: 'nf-eye-open',
+  eyeOff: 'nf-eye-off',
 } as const;
 
 /**

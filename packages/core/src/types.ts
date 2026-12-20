@@ -1,3 +1,5 @@
+export type BlurRenderMode = 'blur' | 'curtain';
+
 export interface BlurSettings {
   enabled: boolean;
   blurAmount: number; // 0 - 80 px
@@ -8,6 +10,7 @@ export interface BlurSettings {
   hideSubtitlesOnBlur: boolean;
   autoBlurOnTabSwitch: boolean;
   showNativeButton: boolean;
+  renderMode: BlurRenderMode; // 'blur' = instant CSS filter, 'curtain' = zero-GPU opaque cover
 }
 
 export type PresetName = 'light' | 'standard' | 'blackout';
@@ -21,51 +24,55 @@ export interface PresetConfig {
 
 export const DEFAULT_SETTINGS: BlurSettings = {
   enabled: true,
-  blurAmount: 40,
-  brightness: 35,
+  blurAmount: 32,
+  brightness: 55,
   shortcutKey: 'b',
   muteOnBlur: false,
   pauseOnBlur: false,
   hideSubtitlesOnBlur: true,
   autoBlurOnTabSwitch: false,
   showNativeButton: true,
+  renderMode: 'blur',
 };
 
 export const PRESETS: Record<PresetName, PresetConfig> = {
   light: {
     name: 'light',
     label: 'Light Haze',
-    description: 'Subtle privacy layer preserving colors and context',
+    description: 'Subtle privacy veil preserving colors and context',
     settings: {
-      blurAmount: 16,
+      blurAmount: 14,
       brightness: 70,
       hideSubtitlesOnBlur: false,
       muteOnBlur: false,
       pauseOnBlur: false,
+      renderMode: 'blur',
     },
   },
   standard: {
     name: 'standard',
-    label: 'Standard Veil',
-    description: 'Balanced visual shroud with subtitle concealment',
+    label: 'Balanced Veil',
+    description: 'Fast visual blur with instant caption hiding',
     settings: {
-      blurAmount: 40,
-      brightness: 35,
+      blurAmount: 32,
+      brightness: 55,
       hideSubtitlesOnBlur: true,
       muteOnBlur: false,
       pauseOnBlur: false,
+      renderMode: 'blur',
     },
   },
   blackout: {
     name: 'blackout',
     label: 'Total Blackout',
-    description: 'Maximum concealment with audio mute and playback pause',
+    description: 'Zero-lag matte curtain with mute and pause',
     settings: {
       blurAmount: 64,
-      brightness: 5,
+      brightness: 0,
       hideSubtitlesOnBlur: true,
       muteOnBlur: true,
       pauseOnBlur: true,
+      renderMode: 'curtain',
     },
   },
 };

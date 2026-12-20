@@ -1,6 +1,6 @@
 {
   "name": "web",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Showcase website, live simulator & download portal for Netflix Quick Blur",
   "private": true,
   "type": "module",

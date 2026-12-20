@@ -5,19 +5,32 @@ export interface NativeButtonHandlers {
   onToggle: () => void;
 }
 
+/**
+ * Updates button classes and accessible labels ONLY when state or shortcut changed.
+ * Crucially, it NEVER rewrites innerHTML — both SVG icons are pre-mounted and toggled via CSS,
+ * completely eliminating MutationObserver feedback loops and DOM reparsing overhead.
+ */
 export function updateButtonVisuals(
   isBlurred: boolean,
   shortcutKey: string,
-  btn: HTMLElement | null = document.getElementById(DOM_IDS.btn)
+  btn: HTMLElement | null = typeof document !== 'undefined' ? document.getElementById(DOM_IDS.btn) : null
 ): void {
   if (!btn) return;
 
+  const blurredFlag = isBlurred ? '1' : '0';
+  const normalizedKey = shortcutKey.trim().toUpperCase();
+
+  // Fast exit: avoid touching the DOM if nothing changed
+  if (btn.dataset.nfBlurred === blurredFlag && btn.dataset.nfShortcut === normalizedKey) {
+    return;
+  }
+
+  btn.dataset.nfBlurred = blurredFlag;
+  btn.dataset.nfShortcut = normalizedKey;
   btn.classList.toggle(DOM_CLASSES.activeBtn, isBlurred);
+  btn.setAttribute('aria-pressed', isBlurred ? 'true' : 'false');
 
-  const iconBox = btn.querySelector(`.${DOM_CLASSES.iconBox}`) || btn;
-  iconBox.innerHTML = isBlurred ? ICONS.eyeOff : ICONS.eyeOpen;
-
-  const keyDisplay = shortcutKey ? ` (${shortcutKey.toUpperCase()})` : '';
+  const keyDisplay = normalizedKey ? ` (${normalizedKey})` : '';
   const label = isBlurred ? `Unblur Video${keyDisplay}` : `Blur Video${keyDisplay}`;
 
   btn.title = label;
@@ -52,6 +65,8 @@ export function createNativeButton(
     ? `${fsIconBox.className} ${DOM_CLASSES.iconBox}`
     : DOM_CLASSES.iconBox;
 
+  // Mount both icons once; CSS toggles visibility via `.active` class
+  iconBox.innerHTML = `${ICONS.eyeOpen}${ICONS.eyeOff}`;
   btn.appendChild(iconBox);
 
   // Stop propagation on clicks and drags to avoid interfering with playback controls
@@ -82,6 +97,9 @@ export function injectIntoControlBar(
 ): boolean {
   const existing = doc.getElementById(DOM_IDS.wrap);
   if (existing && existing.isConnected) {
+    if (existing.classList.contains('nf-hidden')) {
+      existing.classList.remove('nf-hidden');
+    }
     updateButtonVisuals(isBlurred, shortcutKey, doc.getElementById(DOM_IDS.btn));
     return true;
   }
@@ -102,8 +120,10 @@ export function injectIntoControlBar(
     fsWrapper = fsWrapper.parentElement;
   }
 
+  // If every ancestor was a lone wrapper we end up directly under the controls root.
+  // Insert next to the wrapper there instead of giving up, so layout changes never hide the button.
   const rightControlsRow = fsWrapper.parentElement;
-  if (!rightControlsRow || rightControlsRow === controlsStandard) return false;
+  if (!rightControlsRow) return false;
 
   const wrap = createNativeButton(fsWrapper, fsBtn, isBlurred, shortcutKey, handlers);
   rightControlsRow.insertBefore(wrap, fsWrapper);

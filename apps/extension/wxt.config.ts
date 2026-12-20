@@ -6,7 +6,7 @@ export default defineConfig({
   manifest: {
     name: 'Netflix Quick Blur',
     description: 'Instant native-feeling privacy, blur & dimming controls for Netflix.',
-    version: '1.0.0',
+    version: '1.1.0',
     permissions: ['storage'],
     host_permissions: ['https://www.netflix.com/*'],
     action: {

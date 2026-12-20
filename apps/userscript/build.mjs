@@ -5,7 +5,7 @@ import path from 'node:path';
 const USER_SCRIPT_HEADER = `// ==UserScript==
 // @name         Netflix Quick Blur
 // @namespace    https://github.com/TryOmar/netflix-quick-blur
-// @version      1.0.0
+// @version      1.1.0
 // @description  Instant native-feeling privacy, blur & dimming controls for Netflix.
 // @author       TryOmar
 // @match        https://www.netflix.com/*
