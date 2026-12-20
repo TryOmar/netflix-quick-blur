@@ -1,0 +1,14 @@
+{
+  "folders": [
+    { "name": "Netflix Quick Blur (Root)", "path": "." },
+    { "name": "Extension (MV3)", "path": "apps/extension" },
+    { "name": "Userscript", "path": "apps/userscript" },
+    { "name": "Web (GitHub Pages)", "path": "apps/web" },
+    { "name": "Discord", "path": "apps/discord" },
+    { "name": "Core Package", "path": "packages/core" },
+    { "name": "UI Package", "path": "packages/ui" }
+  ],
+  "settings": {
+    "editor.formatOnSave": true
+  }
+}
