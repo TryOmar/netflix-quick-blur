@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tryomar.github.io/netflix-quick-blur/sitemap.xml
